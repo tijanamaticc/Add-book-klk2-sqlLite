@@ -1,6 +1,7 @@
 package com.example.sqlitehelper;
 
 import android.content.Context;
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -44,6 +45,20 @@ public class CustomAdapter extends RecyclerView.Adapter<CustomAdapter.MyViewHold
         holder.authorText.setText(book_author.get(position));
         holder.pagesText.setText(book_pages.get(position));
         holder.priceText.setText(book_price.get(position));
+
+        // Click listener na red - otvara UpdateActivity sa podacima
+        holder.itemView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(context, UpdateActivity.class);
+                intent.putExtra("id", book_id.get(position));
+                intent.putExtra("title", book_title.get(position));
+                intent.putExtra("author", book_author.get(position));
+                intent.putExtra("pages", book_pages.get(position));
+                intent.putExtra("price", book_price.get(position));
+                context.startActivity(intent);
+            }
+        });
     }
 
     @Override

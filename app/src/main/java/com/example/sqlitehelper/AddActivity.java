@@ -38,11 +38,27 @@ public class AddActivity extends AppCompatActivity {
         add_button.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                MyDatabaseHelper myDB = new MyDatabaseHelper(AddActivity.this);
-                myDB.addBook(title_input.getText().toString().trim(),
-                        author_input.getText().toString().trim(),
-                        Integer.parseInt(pages_input.getText().toString().trim()),
-                        Double.parseDouble(price_input.getText().toString().trim()));
+                try {
+                    String title = title_input.getText().toString().trim();
+                    String author = author_input.getText().toString().trim();
+                    String pagesStr = pages_input.getText().toString().trim();
+                    String priceStr = price_input.getText().toString().trim();
+
+                    // Provera da li su polja popunjena
+                    if (title.isEmpty() || author.isEmpty() || pagesStr.isEmpty() || priceStr.isEmpty()) {
+                        android.widget.Toast.makeText(AddActivity.this, "Please fill all fields!", android.widget.Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+
+                    int pages = Integer.parseInt(pagesStr);
+                    double price = Double.parseDouble(priceStr);
+
+                    MyDatabaseHelper myDB = new MyDatabaseHelper(AddActivity.this);
+                    myDB.addBook(title, author, pages, price);
+                    finish(); // Zatvara AddActivity i vraća na MainActivity
+                } catch (NumberFormatException e) {
+                    android.widget.Toast.makeText(AddActivity.this, "Pages and Price must be numbers!", android.widget.Toast.LENGTH_SHORT).show();
+                }
             }
         });
     }

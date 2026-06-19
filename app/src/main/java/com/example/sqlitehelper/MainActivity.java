@@ -50,8 +50,22 @@ public class MainActivity extends AppCompatActivity {
 
         displayData();
 
-        recyclerView.setAdapter(new CustomAdapter(MainActivity.this, book_id, book_title, book_author, book_pages, book_price));
+        customAdapter = new CustomAdapter(MainActivity.this, book_id, book_title, book_author, book_pages, book_price);
+        recyclerView.setAdapter(customAdapter);
         recyclerView.setLayoutManager(new androidx.recyclerview.widget.LinearLayoutManager(MainActivity.this));
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Osvežavanje podataka svaki put kad se korisnik vrati na MainActivity
+        book_id.clear();
+        book_title.clear();
+        book_author.clear();
+        book_pages.clear();
+        book_price.clear();
+        displayData();
+        customAdapter.notifyDataSetChanged(); // Obavešta adapter da su podaci promenjeni
     }
 
     void displayData(){

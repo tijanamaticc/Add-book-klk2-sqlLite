@@ -65,13 +65,40 @@ public class MyDatabaseHelper extends SQLiteOpenHelper {
     }
 
     Cursor readAllData(){
-        String query = "SELECT * FROM " + TABLE_NAME;
-        SQLiteDatabase db = this.getReadableDatabase();
+         String query = "SELECT * FROM " + TABLE_NAME;
+         SQLiteDatabase db = this.getReadableDatabase();
+ 
+         Cursor cursor = null;
+         if(db != null){
+             cursor = db.rawQuery(query, null);
+         }
+         return cursor;
+     }
 
-        Cursor cursor = null;
-        if(db != null){
-            cursor = db.rawQuery(query, null);
-        }
-        return cursor;
-    }
-}
+     void updateBook(String id, String title, String author, int pages, double price){
+         SQLiteDatabase db = this.getWritableDatabase();
+         ContentValues cv = new ContentValues();
+
+         cv.put(COLUMN_TITLE, title);
+         cv.put(COLUMN_AUTHOR, author);
+         cv.put(COLUMN_PAGES, pages);
+         cv.put(COLUMN_PRICE, price);
+
+         long result = db.update(TABLE_NAME, cv, COLUMN_ID + "=?", new String[]{id});
+         if(result == -1){
+             Toast.makeText(context, "Failed to update", Toast.LENGTH_SHORT).show();
+         }else {
+             Toast.makeText(context, "Updated Successfully!", Toast.LENGTH_SHORT).show();
+         }
+     }
+
+     void deleteBook(String id){
+         SQLiteDatabase db = this.getWritableDatabase();
+         long result = db.delete(TABLE_NAME, COLUMN_ID + "=?", new String[]{id});
+         if(result == -1){
+             Toast.makeText(context, "Failed to delete", Toast.LENGTH_SHORT).show();
+         }else {
+             Toast.makeText(context, "Deleted Successfully!", Toast.LENGTH_SHORT).show();
+         }
+     }
+ }
